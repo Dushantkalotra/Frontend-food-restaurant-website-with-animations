@@ -1,0 +1,343 @@
+
+/* big tablets => 1200px*/
+@media only screen and (max-width: 1200px){
+  .hero-text-box{
+    width: 100%;
+    padding: 0 2%;
+  }
+
+}
+
+
+
+
+/* --- Tablet Landscape (Max-width: 1023px) --- */
+
+@media only screen and (max-width: 1023px) {
+    
+    body {
+        font-size: 18px; /* Slightly smaller base font for better fitting */
+    }
+
+    /* 1. Header & Nav */
+    .main-nav {
+        margin-top: 10px;
+    }
+    
+    .main-nav li {
+        margin-left: 25px; /* Reducing spacing between links */
+    }
+
+    /* 2. Features & Text */
+    .long-copy {
+        width: 90%;
+        margin-left: 5%;
+    }
+
+    /* 3. Steps (The Phone Image) */
+    .app-screen {
+        width: 45%;
+    }
+    
+    .work-step div {
+        height: 40px;
+        width: 40px;
+        margin-right: 15px;
+        padding: 4px; /* Keeping the numbers circular and centered */
+    }
+
+    /* 4. Cities Section */
+    /* If 4 columns look too squeezed, you can adjust the font size of city features */
+    .city-features {
+        font-size: 90%;
+    }
+
+    /* 5. Pricing Plans */
+    .plan-box {
+        width: 100%; /* Rows will handle the width, but boxes should fill their containers */
+        margin-left: 0;
+    }
+}
+
+
+
+
+@media only screen and (max-width: 767px) {
+    body { font-size: 16px; }
+    
+    /* Stack columns to 100% width */
+    .col { 
+        width: 100% !important; 
+        display: block;
+        margin-left: 0 !important;
+        margin-bottom: 30px;
+    }
+    
+    .main-nav { display: none; } /* Consider adding a mobile menu toggle here */
+    
+    .hero-text-box {
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+    }
+
+    .works-step div {
+        height: 40px;
+        width: 40px;
+        margin-right: 15px;
+    }
+
+
+
+
+    /* FORCE THE ROW TO EXPAND AROUND FLOATED CONTENT */
+    .row:after {
+        content: "";
+        display: table;
+        clear: both;
+    }
+
+    /* STOP COLUMNS FROM FLOATING SIDE-BY-SIDE */
+    .col {
+        width: 100% !important;
+        float: none !important; 
+        display: block !important;
+        margin-left: 0 !important;
+        margin-bottom: 30px; /* Adds breathing room between stacked items */
+    }
+
+    /* PREVENT SECTIONS FROM OVERLAPPING */
+    section {
+        height: auto !important; 
+        padding: 40px 0 !important;
+        clear: both;
+    }
+
+
+
+
+
+    /* Force the city columns to be 100% but keep their internal padding */
+    .city-box {
+        width: 100% !important;
+        float: none !important;
+        margin-left: 0 !important;
+        margin-bottom: 40px; /* Space between Lisbon, Berlin, etc. */
+        padding: 0 5%; /* Prevents text from hitting the screen edges */
+    }
+
+    /* Ensure the section background doesn't vanish */
+    .section-cities {
+        padding: 40px 0;
+    }
+
+
+
+
+    /* 1. Ensure the row allows content to be side-by-side */
+    .section-cities .row {
+        max-width: 100%;
+        display: block; /* Standard float layout */
+    }
+
+    /* 2. Target the city boxes specifically */
+    .city-box {
+        width: 48% !important; /* Slightly less than 50% for the gap */
+        float: left !important;
+        margin-left: 4% !important; /* This is the horizontal gap */
+        margin-bottom: 40px;
+        box-sizing: border-box;
+    }
+
+    /* 3. The 'odd' rule: Lisbon (1st) and London (3rd) stay on the left */
+    .city-box:nth-of-type(odd) {
+        margin-left: 0 !important;
+        clear: left; /* Starts a new row every 2 images */
+    }
+
+    /* 4. Fix image sizing so they aren't distorted */
+    .city-box img {
+        width: 100%;
+        height: 200px; /* Forces uniform height for the 2x2 look */
+        object-fit: cover;
+        display: block;
+    }
+
+
+
+
+
+}
+
+
+
+
+@media only screen and (max-width: 480px) {
+    section { padding: 30px 0; }
+    
+    .contact-form { width: 90%; }
+    
+    /* Make buttons full width for better tapping */
+    .btn:link, .btn:visited {
+        display: block;
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    h1 { font-size: 180%; }
+    h2 { font-size: 150%; }
+
+
+    /* 1. Force sections to recognize their content */
+    section {
+        padding: 40px 0 !important;
+        height: auto !important; /* Prevents fixed height issues */
+        clear: both; /* Stops sections from overlapping */
+    }
+
+    /* 2. Kill the Grid Floats */
+    .col {
+        width: 100% !important;
+        margin: 0 0 30px 0 !important; /* Adds space between stacked items */
+        float: none !important;
+        display: block !important;
+    }
+
+    /* 3. Fix the Rows */
+    .row {
+        width: 100% !important;
+        padding: 0 5% !important; /* Gives some breathing room on sides */
+    }
+
+    /* 4. Fix the Testimonial overlapping */
+    .section-testimonials {
+        background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url(img/back-customers.jpg);
+        background-size: cover;
+    }
+
+    blockquote {
+        color: white;
+        margin-bottom: 10px;
+    }
+
+    cite {
+        display: block;
+        color: white;
+    }
+
+    /* 5. Fix the Plans overlapping */
+    .plan-box {
+        width: 90%;
+        margin: 0 auto 20px auto;
+    }
+
+
+
+    /* Stop images from stretching excessively */
+    .city-box img {
+        width: 100%;
+        height: auto;
+        margin-bottom: 10px;
+    }
+
+    .city-box h3 {
+        font-size: 120%;
+        margin-bottom: 5px;
+    }
+
+    /* Give the icons and text some space */
+    .city-features {
+        font-size: 90%;
+        margin-bottom: 5px;
+    }
+
+    /* Center the headings for a cleaner mobile look */
+    h2 { 
+        font-size: 150%; 
+        word-spacing: 2px;
+        margin-bottom: 20px;
+    }
+    
+    h2:after {
+        width: 50px;
+        height: 1px;
+    }
+
+
+
+    
+}
+
+
+
+@media only screen and (max-width: 800px) {
+    /* 1. Ensure the container expands */
+    .row {
+        width: 100% !important;
+        padding: 0 4% !important;
+    }
+
+    /* 2. Set Cities and Features to 2 columns */
+    .col.span_1_of_4 {
+        width: 48% !important; 
+        float: left !important;
+        margin-left: 4% !important;
+        margin-bottom: 30px;
+    }
+
+    /* 3. Keep the 1st and 3rd items on the left */
+    .col.span_1_of_4:nth-of-type(odd) {
+        margin-left: 0 !important;
+        clear: left;
+    }
+
+    /* 4. Fix Image Heights */
+    .city-box img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+    }
+
+    /* 5. Adjust Testimonials to stay readable */
+    /* On 800px, 3 columns can be tight, 1 column is safer */
+    .col.span_1_of_3 {
+        width: 100% !important;
+        float: none !important;
+        margin-left: 0 !important;
+        margin-bottom: 40px;
+    }
+
+
+
+
+    /* 1. Force the Testimonial section to contain its floating columns */
+    .section-testimonials {
+        padding: 60px 0 !important;
+        height: auto !important;
+        clear: both; /* Prevents next section from sliding up */
+    }
+
+    /* 2. Stack the testimonials 1-by-1 (Best for 800px readability) */
+    .section-testimonials .col {
+        width: 100% !important;
+        float: none !important;
+        margin-left: 0 !important;
+        margin-bottom: 40px;
+    }
+
+    /* 3. Fix the Plans section that is overlapping */
+    .section-plans {
+        padding: 60px 0 !important;
+        clear: both; /* Ensures it starts AFTER the testimonials */
+        background-color: #fff; /* Ensures white background doesn't stay transparent */
+    }
+
+    /* 4. Ensure the white row doesn't have a fixed height */
+    .row {
+        height: auto !important;
+    }
+
+
+
+}
